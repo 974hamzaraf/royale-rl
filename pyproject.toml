@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "royale-rl"
+version = "0.1.0"
+description = "Lightweight, deterministic Clash Royale arena simulator and Reinforcement Learning benchmark environment in Python."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Hamza Djeffal", email = "hdjeffal57@gmail.com" },
+]
+keywords = ["clash-royale", "reinforcement-learning", "gymnasium", "game-ai", "simulator"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Games/Entertainment :: Real Time Strategy",
+]
+
+[project.optional-dependencies]
+gym = ["gymnasium>=0.29", "numpy>=1.24"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+royale-rl = "royale_rl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
